@@ -63,7 +63,7 @@ Para outra marca, troque só estes valores. Mantenha a lógica de **uma base esc
 
 ### 3.2 Tipografia
 
-- Títulos em fonte geométrica (Sora), corpo em fonte neutra (Inter). Carregue pelo Google Fonts com `preconnect`.
+- Títulos em fonte geométrica (Sora), corpo em fonte neutra (Inter). O `gerar.mjs` baixa os `.woff2` na geração e o site os serve de `site/fonts/` (com `@font-face` e `preload` da fonte do título): sem requisição ao Google na visita e sem aviso de integridade nos scanners.
 - Escala do Tailwind (16/24, 18/28, 20/28, 24/32, 30/36, 36/40, 48/48, 60/60, 72/72).
 - H1: 36 px no celular, 48 px a partir de 640 px e 60 px a partir de 1280 px, com `letter-spacing: -0.02em`. Degradê branco→cinza recortado no texto e a palavra-chave em `--detalhe`.
 - Títulos de seção: 36, 48 e 60 px. Frase de impacto: 48, 60 e 72 px.

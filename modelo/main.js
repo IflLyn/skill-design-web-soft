@@ -129,9 +129,10 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var n = Math.round(Math.min(110, Math.max(28, W * H / 15000)));
       pontos = [];
+      // posições e velocidades só da animação de fundo; não é segurança, então Math.random basta
       for (var i = 0; i < n; i++) {
-        var ang = Math.random() * Math.PI * 2, vel = 6 + Math.random() * 10; // px por segundo
-        pontos.push({ x: Math.random() * W, y: Math.random() * H, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, r: Math.random() < 0.2 ? 2.4 : 1.4 });
+        var ang = Math.random() * Math.PI * 2, vel = 6 + Math.random() * 10; // nosemgrep: rules.ajinabraham.njsscan.crypto.crypto_node.node_insecure_random_generator
+        pontos.push({ x: Math.random() * W, y: Math.random() * H, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, r: Math.random() < 0.2 ? 2.4 : 1.4 }); // nosemgrep: rules.ajinabraham.njsscan.crypto.crypto_node.node_insecure_random_generator
       }
     }
     function desenhar(dt) {

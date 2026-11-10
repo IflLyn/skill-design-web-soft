@@ -33,8 +33,26 @@ if (contraste(acao, fundo) < 4.5) avisos.push(`texto escuro sobre a cor de açã
 if (contraste(detalhe, fundo) < 4.5) avisos.push(`detalhe sobre o fundo com contraste ${contraste(detalhe, fundo).toFixed(1)} (mínimo 4,5)`);
 
 const fonteTitulo = c.fontes?.titulo ?? 'Sora', fonteCorpo = c.fontes?.corpo ?? 'Inter';
+
+// Fontes: baixadas do Google Fonts só agora, na geração, e servidas pelo próprio site (sem requisição externa
+// na visita e sem aviso de integridade nos scanners). Só o subconjunto latino, que cobre o português.
+const familia = (nome, pesos) => `family=${nome.replace(/ /g, '+')}:wght@${pesos}`;
+const respFontes = await fetch(`https://fonts.googleapis.com/css2?${familia(fonteCorpo, '400;500;600')}&${familia(fonteTitulo, '600;700')}&display=swap`,
+  { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' } });
+if (!respFontes.ok) { console.error(`não consegui baixar as fontes (${respFontes.status}): confira os nomes em "fontes" e a internet`); process.exit(1); }
+mkdirSync(join(site, 'fonts'), { recursive: true });
+let fontesCss = '/* Fontes no próprio site (subconjunto latino; licenças no Google Fonts) */\n';
+let fonteTituloArq = '';
+for (const [, bloco] of (await respFontes.text()).matchAll(/\/\* latin \*\/\s*(@font-face\s*\{[^}]*\})/g)) {
+  const origem = bloco.match(/url\((https:[^)]+\.woff2)\)/)[1];
+  const nome = `${bloco.match(/font-family:\s*'([^']+)'/)[1].toLowerCase().replace(/\W+/g, '-')}-${basename(origem)}`;
+  if (!existsSync(join(site, 'fonts', nome))) writeFileSync(join(site, 'fonts', nome), Buffer.from(await (await fetch(origem)).arrayBuffer()));
+  if (!fonteTituloArq && bloco.includes(`'${fonteTitulo}'`)) fonteTituloArq = nome;
+  fontesCss += bloco.replace(origem, `/fonts/${nome}`).replace(/\s+/g, ' ') + '\n';
+}
+
 const preencher = (txt) => txt.replace(/\{\{(\w+)\}\}/g, (m, k) => ({ ...cores, FONTE_TITULO: fonteTitulo, FONTE_CORPO: fonteCorpo })[k] ?? m);
-for (const f of ['styles.css', 'main.js']) writeFileSync(join(site, f), preencher(readFileSync(join(modelo, f), 'utf8')));
+for (const f of ['styles.css', 'main.js']) writeFileSync(join(site, f), (f === 'styles.css' ? fontesCss + '\n' : '') + preencher(readFileSync(join(modelo, f), 'utf8')));
 writeFileSync(join(site, '_headers'), readFileSync(join(modelo, '_headers')));
 
 // ---- ajudantes
@@ -89,10 +107,7 @@ ${extra}
 <meta name="theme-color" content="${fundo}">
 <link rel="icon" type="image/png" href="${raiz}img/favicon.png">
 <link rel="apple-touch-icon" href="${raiz}img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${fonteCorpo.replace(/ /g, '+')}:wght@400;500;600&family=${fonteTitulo.replace(/ /g, '+')}:wght@600;700&display=swap">
-<link rel="stylesheet" href="${raiz}styles.css">`;
+${fonteTituloArq ? `<link rel="preload" href="/fonts/${fonteTituloArq}" as="font" type="font/woff2" crossorigin>\n` : ''}<link rel="stylesheet" href="${raiz}styles.css">`;
 
 const linhasEndereco = [e.endereco, [e.cidadeUf, e.cep].filter(Boolean).join(', ')].filter(Boolean);
 const mapa = linhasEndereco.length ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(linhasEndereco.join(', '))}` : '';
@@ -322,7 +337,6 @@ ${topoSimples}
 
     <h2>O que este site coleta</h2>
     <p>Este site não usa cookies, não tem formulários e não tem ferramentas de análise ou publicidade. Não guardamos dados de quem apenas visita as páginas.</p>
-    <p>As fontes de texto são carregadas dos servidores do Google Fonts. Ao abrir uma página, o seu navegador se conecta ao Google para obter as fontes, e o Google pode registrar o endereço IP.</p>
     <p>O site é hospedado na Cloudflare, que processa dados técnicos de acesso, como o endereço IP, para entregar e proteger o site.</p>
 
     <h2>Contato pelo WhatsApp</h2>

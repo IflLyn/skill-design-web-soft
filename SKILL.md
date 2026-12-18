@@ -35,7 +35,7 @@ Copie `modelo/exemplo.config.json` para a pasta do projeto como `config.json` e 
 - `recursos`: 6 itens funcionam melhor. `pilares`: 3. `duvidas`: 6 a 8, com respostas de 40 a 60 palavras que começam respondendo direto.
 - `fontes`: nomes do Google Fonts. Prefira fontes variáveis (Sora, Inter, Manrope, Outfit): fontes sem os pesos 400 a 700 ficam com negrito falso.
 - Ícones de `pilares`: chip, celular, pino, escudo, relogio, estrela, caixa, coracao.
-- `title` com 30 a 60 caracteres e `description` com 120 a 160.
+- `title` com 30 a 60 caracteres e `description` com 120 a 160. O `title` também pode ser só a marca, quando o cliente quiser apenas o nome na aba do navegador; ele vale para a aba e para o título da prévia do link.
 - Texto sem hífen entre letras e sem travessão (`permitirHifen` libera exceções além de e-mail e Wi-Fi).
 
 ## 3. Gerar

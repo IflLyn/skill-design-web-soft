@@ -32,7 +32,8 @@ for (const tipo of [c.tipoSchema ?? 'LocalBusiness', 'FAQPage', 'HowTo'])
   if (!ld.some((j) => j.includes(`"${tipo}"`))) fail('index.html', `JSON-LD sem ${tipo}`);
 
 const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1].trim();
-if (!title || title.length < 30 || title.length > 60) fail('index.html', `title deve ter 30 a 60 caracteres (tem ${title?.length ?? 0})`);
+// título igual à marca passa: é o cliente que quer só o nome na aba do navegador
+if (!title || (title !== c.marca && (title.length < 30 || title.length > 60))) fail('index.html', `title deve ter 30 a 60 caracteres, ou ser só a marca (tem ${title?.length ?? 0})`);
 const desc = html.match(/<meta\b(?=[^>]*name=["']description["'])[^>]*content="([^"]*)"/i)?.[1];
 if (!desc || desc.length < 120 || desc.length > 160) fail('index.html', `meta description deve ter 120 a 160 caracteres (tem ${desc?.length ?? 0})`);
 

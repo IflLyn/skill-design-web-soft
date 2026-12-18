@@ -100,7 +100,7 @@ A regra de texto da skill (sem hífen entre letras, sem travessão) vale para o 
 
 ## 3. O que o cliente pediu para mudar
 
-Retornos reais, na ordem em que vieram. Servem de lista do que perguntar ou conferir antes de mostrar.
+Retornos reais, quase na ordem em que vieram. Servem de lista do que perguntar ou conferir antes de mostrar.
 
 1. **"A primeira tela ficou parecida com a referência."** Quem conhece o concorrente percebe na hora. Da referência saem técnicas (ritmo, tipos de seção, rolagem). Composição da primeira tela, paleta e ordem dos elementos são da marca. Antes de mostrar, ponha as duas primeiras telas lado a lado.
 2. **Tirar uma forma de contato** que a empresa não quer atender (um formulário de cotação por WhatsApp). Pergunte na descoberta.
@@ -111,7 +111,8 @@ Retornos reais, na ordem em que vieram. Servem de lista do que perguntar ou conf
 7. **"O alinhamento no celular está bugado."** O cliente testa no inspecionar do navegador, em 400 px. Confira essa largura também.
 8. **Um vídeo engraçado quebrou a seriedade.** Para empresa que vende confiança, prefira atendimento, visita, bastidor de trabalho e fachada. Pergunte o tom antes de escolher os trechos.
 9. **A logo com o mesmo efeito dos números** (4.2), **mais itens no trilho** e **o trilho andando com a rolagem da página** também no celular (4.6).
-10. **Página interna colada na borda do celular.** O modelo foi corrigido, mas toda página nova passa pela conferência em largura de celular, não só a home.
+10. **Só o nome da empresa na aba do navegador.** O cliente viu a frase de venda na aba e pediu para ficar só a marca. O `seo.title` passa a ser a marca, e o `check.mjs` aceita esse caso.
+11. **Página interna colada na borda do celular.** O modelo foi corrigido, mas toda página nova passa pela conferência em largura de celular, não só a home.
 
 ---
 

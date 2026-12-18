@@ -1,5 +1,5 @@
 // Confere o site gerado. Uso: node check.mjs <config.json> <pasta-do-projeto>
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [arqConfig, projeto] = process.argv.slice(2);
@@ -36,7 +36,11 @@ if (!title || title.length < 30 || title.length > 60) fail('index.html', `title 
 const desc = html.match(/<meta\b(?=[^>]*name=["']description["'])[^>]*content="([^"]*)"/i)?.[1];
 if (!desc || desc.length < 120 || desc.length > 160) fail('index.html', `meta description deve ter 120 a 160 caracteres (tem ${desc?.length ?? 0})`);
 
-for (const f of ['index.html', 'privacidade.html', '404.html']) {
+// as três páginas do gerador e qualquer outra .html que o projeto tenha acrescentado em site/ (páginas em pastas também)
+const paginas = ['index.html', 'privacidade.html', '404.html'];
+for (const f of readdirSync(dir, { recursive: true }).map((p) => String(p).replaceAll('\\', '/')))
+  if (f.endsWith('.html') && !paginas.includes(f)) paginas.push(f);
+for (const f of paginas) {
   const h = readFileSync(join(dir, f), 'utf8');
   textRules(f, h);
   for (const [, href] of h.matchAll(/href=["']([^"']*wa\.me[^"']*)["']/gi))

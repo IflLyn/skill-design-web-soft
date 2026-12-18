@@ -365,13 +365,14 @@ h1 {
 }
 
 /* Páginas internas (privacidade e 404) */
-.pagina { padding: 96px 0 64px; }
+/* só em cima e embaixo: a margem lateral vem do .wrap (com "padding: 96px 0 64px" o texto colava na borda do celular) */
+.pagina { padding-top: 96px; padding-bottom: 64px; }
 .pagina h1 { margin: 16px 0 24px; font-size: 36px; line-height: 40px; }
 .pagina h2 { margin: 32px 0 8px; font-size: 20px; line-height: 28px; }
 .pagina p, .pagina li { max-width: 680px; color: var(--texto-suave); }
 .pagina p + p { margin-top: 12px; }
 .pagina ul { display: grid; gap: 8px; margin-top: 8px; padding-left: 16px; list-style: disc; }
-.pagina a:not(.btn) { color: var(--detalhe); }
+.pagina a:not(.btn) { color: var(--detalhe); overflow-wrap: anywhere; }
 .pagina .btn { margin-top: 24px; margin-right: 12px; }
 .pagina-404 { min-height: 70vh; display: flex; align-items: center; }
 .btn-sec { background: transparent; border: 1px solid var(--borda); color: var(--texto); }

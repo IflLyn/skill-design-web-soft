@@ -4,6 +4,8 @@ Exemplo no ar: https://lsrastreamento.net.br
 
 Referência de design, lógica e técnicas das páginas geradas por esta skill. Os arquivos citados ficam no site gerado (`site/index.html`, `site/styles.css`, `site/main.js`) e em `scripts/`. As cores da seção 3.1 são um exemplo: o gerador deriva todas a partir de `cores` no `config.json`.
 
+Quando a landing virar site (mais páginas, um site antigo no domínio, funções que já existem), veja `site-completo.md`.
+
 ---
 
 ## 1. Princípios
@@ -132,6 +134,7 @@ Os textos ficam soltos sobre o fundo, separados por linhas de 1 px (`--borda`) e
 - A partir de 960 px (`.fixar`): a seção ganha altura `100vh + distância` e o palco fica `sticky`. A rolagem vertical vira `translate3d` horizontal do trilho e uma barra de progresso mostra `--r`.
 - A distância é calculada até o **último item** encostar na margem direita, com a mesma folga da esquerda:
   `ultimo.right - (innerWidth - paddingLeft)`.
+- Para a rolagem da página passar os cartões também no celular, ver `site-completo.md`, seção 4.6.
 
 ### 4.5 Frase de impacto com onda
 
@@ -239,6 +242,7 @@ Para outra marca, troque as duas cores `rgba` e talvez `LIGA`/`CURSOR`.
 - Vídeos e canvas com `aria-hidden`. A frase animada tem uma cópia para leitores de tela.
 - `prefers-reduced-motion`: zera transições e animações, mostra as revelações, não toca vídeo nem rede animada e não prende o trilho.
 - Sem rolagem horizontal em 360 px (conferido no navegador).
+- `styles.css` e `main.js` saem com `?v=` tirado do conteúdo: servidor que manda o navegador guardar esses arquivos por muito tempo não entrega versão velha a uma página publicada de novo.
 
 ---
 
@@ -272,7 +276,7 @@ Para outra marca, troque as duas cores `rgba` e talvez `LIGA`/`CURSOR`.
 - tamanhos de `title` e description;
 - `canonical` e `og:image`;
 - todos os links `wa.me` com o número certo;
-- as regras de texto, em todas as páginas.
+- as regras de texto e os links `wa.me` em todas as páginas `.html` de `site/`: as três do gerador e as que o projeto acrescentar, em pastas também.
 
 O número e as palavras proibidas vêm do `config.json`.
 
@@ -288,6 +292,8 @@ O número e as palavras proibidas vêm do `config.json`.
 6. O Pages serve `404.html` sozinho e tira o `.html` das URLs (redireciona com 308).
 7. Ao trocar nameservers, recrie os registros de e-mail (MX, SPF e DKIM do provedor) **antes** da troca e preserve os subdomínios que apontam para servidores próprios.
 
+Domínio que já roda WordPress em hospedagem compartilhada: o site novo entra ao lado dele, sem mexer em DNS (`site-completo.md`, seção 8).
+
 ---
 
 ## 14. Checklist para um novo site
@@ -300,6 +306,6 @@ O número e as palavras proibidas vêm do `config.json`.
 - [ ] Ilustração do produto com `anatomy` (opcional, mas eleva muito o hero)
 - [ ] Recursos (6 itens), frase de impacto, 3 passos, planos, 6 a 8 dúvidas e CTA final
 - [ ] Rodar `imagens.py`, `gerar.mjs` e `check.mjs`
-- [ ] Testar em 1920, 1440, 390 e 360 px, com e sem JS e com movimento reduzido
+- [ ] Testar em 1920, 1440, 400, 390 e 360 px, com e sem JS e com movimento reduzido, a home e as páginas internas
 - [ ] Publicar, ligar o domínio, HTTPS e `www` → raiz
 - [ ] Search Console, Bing, Perfil da Empresa e auditoria `seo-geo-aeo`

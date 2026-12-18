@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { join, dirname, basename, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const [arqConfig, projeto] = process.argv.slice(2);
 if (!arqConfig || !projeto) { console.error('uso: node gerar.mjs <config.json> <pasta-do-projeto>'); process.exit(1); }
@@ -52,7 +53,14 @@ for (const [, bloco] of (await respFontes.text()).matchAll(/\/\* latin \*\/\s*(@
 }
 
 const preencher = (txt) => txt.replace(/\{\{(\w+)\}\}/g, (m, k) => ({ ...cores, FONTE_TITULO: fonteTitulo, FONTE_CORPO: fonteCorpo })[k] ?? m);
-for (const f of ['styles.css', 'main.js']) writeFileSync(join(site, f), (f === 'styles.css' ? fontesCss + '\n' : '') + preencher(readFileSync(join(modelo, f), 'utf8')));
+// Os dois saem com ?v=<número tirado do conteúdo> no endereço: há servidor (hospedagem com plugin de cache) que manda o
+// navegador guardar .css e .js por um ano, e sem a versão a página publicada de novo abriria com o arquivo antigo.
+const versao = {};
+for (const f of ['styles.css', 'main.js']) {
+  const txt = (f === 'styles.css' ? fontesCss + '\n' : '') + preencher(readFileSync(join(modelo, f), 'utf8'));
+  writeFileSync(join(site, f), txt);
+  versao[f] = parseInt(createHash('sha1').update(txt).digest('hex').slice(0, 8), 16);
+}
 writeFileSync(join(site, '_headers'), readFileSync(join(modelo, '_headers')));
 
 // ---- ajudantes
@@ -107,7 +115,7 @@ ${extra}
 <meta name="theme-color" content="${fundo}">
 <link rel="icon" type="image/png" href="${raiz}img/favicon.png">
 <link rel="apple-touch-icon" href="${raiz}img/apple-touch-icon.png">
-${fonteTituloArq ? `<link rel="preload" href="/fonts/${fonteTituloArq}" as="font" type="font/woff2" crossorigin>\n` : ''}<link rel="stylesheet" href="${raiz}styles.css">`;
+${fonteTituloArq ? `<link rel="preload" href="/fonts/${fonteTituloArq}" as="font" type="font/woff2" crossorigin>\n` : ''}<link rel="stylesheet" href="${raiz}styles.css?v=${versao['styles.css']}">`;
 
 const linhasEndereco = [e.endereco, [e.cidadeUf, e.cep].filter(Boolean).join(', ')].filter(Boolean);
 const mapa = linhasEndereco.length ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(linhasEndereco.join(', '))}` : '';
@@ -178,7 +186,7 @@ const index = `${head(titulo, desc, `<link rel="canonical" href="${url}/">
 <meta name="twitter:image" content="${url}/img/og-image.png">
 <meta name="twitter:image:alt" content="${esc(titulo)}">`, '')}
 <script>document.documentElement.classList.add('js')</script>
-<script src="main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="main.js?v=${versao['main.js']}" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 1).replace(/</g, '\\u003c')}
 </script>

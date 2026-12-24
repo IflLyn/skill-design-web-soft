@@ -34,6 +34,7 @@ Copie `modelo/exemplo.config.json` para a pasta do projeto como `config.json` e 
 - `planos` pode sair inteiro quando não houver tabela de preços: a seção e o item do menu somem. `periodo` vazio serve para venda única.
 - `recursos`: 6 itens funcionam melhor. `pilares`: 3. `duvidas`: 6 a 8, com respostas de 40 a 60 palavras que começam respondendo direto.
 - `fontes`: nomes do Google Fonts. Prefira fontes variáveis (Sora, Inter, Manrope, Outfit): fontes sem os pesos 400 a 700 ficam com negrito falso.
+- `botaoFlutuante`: `false` tira o botão redondo do WhatsApp do canto da tela. Sem o campo, ele aparece.
 - Ícones de `pilares`: chip, celular, pino, escudo, relogio, estrela, caixa, coracao.
 - `title` com 30 a 60 caracteres e `description` com 120 a 160. O `title` também pode ser só a marca, quando o cliente quiser apenas o nome na aba do navegador; ele vale para a aba e para o título da prévia do link.
 - Texto sem hífen entre letras e sem travessão (`permitirHifen` libera exceções além de e-mail e Wi-Fi).
@@ -77,6 +78,6 @@ Se o domínio já roda WordPress em hospedagem compartilhada, o caminho é outro
 
 `references/padrao.md` explica cada componente e técnica. Leia a seção correspondente quando o usuário pedir uma mudança de design ou uma seção nova.
 
-`references/site-completo.md` guarda o que um projeto real ensinou quando a landing virou o site da empresa: mais páginas, home com corpo próprio, os pedidos de mudança do cliente e as receitas que os atenderam, funções e rastreamento reaproveitados, cache e publicação ao lado de um WordPress. Leia quando o pedido passar de uma página ou quando já houver um site no domínio.
+`references/site-completo.md` guarda o que um projeto real ensinou quando a landing virou o site da empresa: mais páginas, home com corpo próprio, os pedidos de mudança do cliente e as receitas que os atenderam (cartões que dá para arrastar, desenho que não para, esteira de fotos), funções e rastreamento reaproveitados, cache, publicação ao lado de um WordPress e um segundo site da marca em subpasta. Leia quando o pedido passar de uma página, quando já houver um site no domínio ou quando o usuário pedir um desses efeitos. `receitas/` guarda o script dos cartões, pronto para copiar.
 
 Cores, fontes e dados da empresa ficam no `config.json`. Rodar `gerar.mjs` de novo sobrescreve `site/index.html`, `styles.css` e `main.js`. Para um ajuste manual pequeno em uma landing de uma página, faça a edição em `site/` e, a partir daí, altere o projeto direto em vez de gerar de novo. Quando o projeto crescer (corpo próprio na home, páginas a mais, estilo e script próprios), os acréscimos vão em arquivos próprios e um `montar.mjs` roda depois do gerador (`references/site-completo.md`, seção 2): assim dá para gerar de novo quando a skill melhorar.

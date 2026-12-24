@@ -79,8 +79,21 @@
     p.textContent = '';
     p.appendChild(leitura);
     p.appendChild(visual);
+    var palavras = Array.prototype.slice.call(visual.children);
+    // a onda de cor é pintada em cada palavra (ver styles.css): cada uma recebe o tamanho da frase e o seu lugar nela
+    function medir() {
+      p.style.setProperty('--fw', p.offsetWidth + 'px');
+      p.style.setProperty('--fh', p.offsetHeight + 'px');
+      palavras.forEach(function (w) {
+        w.style.setProperty('--x', (w.offsetLeft - p.offsetLeft) + 'px');
+        w.style.setProperty('--y', (w.offsetTop - p.offsetTop) + 'px');
+      });
+    }
+    medir();
+    window.addEventListener('resize', medir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir); // a fonte carregada muda a largura das palavras
     // a palavra acende ao cruzar a linha de gatilho (a 35% da base da tela)
-    uma_vez(Array.prototype.slice.call(visual.children), 'on', { rootMargin: '0px 0px -35% 0px' });
+    uma_vez(palavras, 'on', { rootMargin: '0px 0px -35% 0px' });
   }
 
   // Vídeos das cenas (hero e CTA final): só tocam com movimento liberado, sem economia de dados e à vista.

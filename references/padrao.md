@@ -151,6 +151,8 @@ Os textos ficam soltos sobre o fundo, separados por linhas de 1 px (`--borda`) e
 @keyframes onda { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 ```
 
+Quando o JS quebra a frase em palavras, o degradê passa a ser pintado em cada `.w`, e não no parágrafo (`.frase:has(.w)` tira o fundo dele). Pintado no parágrafo, o recorte do texto ignora a opacidade de cada palavra e a frase já chega toda acesa, sem o efeito de acender. Para a onda continuar uma só na frase inteira, o `main.js` grava a largura e a altura da frase (`--fw`, `--fh`) e o lugar de cada palavra (`--x`, `--y`), e mede de novo no `resize` e quando as fontes carregam.
+
 A mesma onda funciona sobre outra cor base: nos preços, a base é o azul escuro e o brilho é `#5CF0FF`/`#E6FDFF` (ciano puro some sobre o azul). As linhas entram em cascata com 150 ms de atraso cada.
 
 ### 4.6 Passos com linha que se desenha
@@ -171,7 +173,7 @@ Uma linha cinza de 2 px fica à esquerda da lista, e uma linha da cor de ação 
 
 ### 4.9 Botão flutuante de WhatsApp
 
-Botão redondo de 56 px com `safe-area-inset-bottom`. Ele fica oculto enquanto o CTA do hero está à vista, para não cobrir a ilustração no celular.
+Botão redondo de 56 px com `safe-area-inset-bottom`. Ele fica oculto enquanto o CTA do hero está à vista, para não cobrir a ilustração no celular. `"botaoFlutuante": false` no `config.json` tira o botão.
 
 ---
 

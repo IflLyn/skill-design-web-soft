@@ -221,14 +221,24 @@ h1 {
 /* Frase grande: o main.js quebra em palavras (.w) e acende cada uma (.on) */
 .frase-secao { text-align: center; }
 /* Texto branco com uma onda ciano que atravessa a frase em loop (o degradê fica só no texto) */
-.frase {
-  max-width: 1040px; margin: 0 auto; font: 700 48px/48px var(--titulo); letter-spacing: -0.02em; text-wrap: balance;
+.frase { max-width: 1040px; margin: 0 auto; font: 700 48px/48px var(--titulo); letter-spacing: -0.02em; text-wrap: balance; }
+.frase, #frase .w {
   background: linear-gradient(100deg, #FFFFFF 0%, #FFFFFF 38%, {{DETALHE}} 46%, {{DETALHE_CLARO}} 50%, {{DETALHE}} 54%, #FFFFFF 62%, #FFFFFF 100%) 100% 0 / 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: onda 3s ease-in-out infinite;
 }
 @keyframes onda { from { background-position: 100% 0; } to { background-position: 0% 0; } }
-#frase .w { opacity: 0.25; transition: opacity 500ms var(--ease); }
+/* Com a frase quebrada em palavras, o degradê é pintado em cada palavra: pintado no parágrafo, o recorte do texto ignora
+   a opacidade da palavra e a frase já chega toda acesa. Para a onda continuar uma só, o main.js mede a frase (--fw, --fh)
+   e o lugar de cada palavra nela (--x, --y). */
+.frase:has(.w) { background: none; animation: none; }
+#frase .w {
+  background-size: calc(var(--fw) * 2.5) var(--fh);
+  background-position: calc(var(--fw) * -1.5 - var(--x)) calc(0px - var(--y));
+  animation-name: onda-palavra;
+  opacity: 0.25; transition: opacity 500ms var(--ease);
+}
+@keyframes onda-palavra { to { background-position: calc(0px - var(--x)) calc(0px - var(--y)); } }
 #frase .w.on { opacity: 1; }
 
 /* Como funciona: a quebra clara da página; uma linha se desenha ao lado dos passos (--l) */

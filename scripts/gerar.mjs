@@ -319,10 +319,10 @@ ${planos.length ? `
 
 ${rodape('')}
 
-<a class="wa-flutuante" href="${esc(waPadrao)}" aria-label="Falar com ${esc(c.marca)} no WhatsApp">
+${c.botaoFlutuante === false ? '' : `<a class="wa-flutuante" href="${esc(waPadrao)}" aria-label="Falar com ${esc(c.marca)} no WhatsApp">
   ${icoWa}
 </a>
-</body>
+`}</body>
 </html>
 `;
 writeFileSync(join(site, 'index.html'), index);
